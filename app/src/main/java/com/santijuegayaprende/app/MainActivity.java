@@ -1,9 +1,6 @@
 package com.santijuegayaprende.app;
 
 import android.app.Activity;
-import android.content.ClipData;
-import android.content.ClipboardManager;
-import android.content.Context;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
@@ -13,7 +10,6 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 public class MainActivity extends Activity {
 
@@ -27,7 +23,6 @@ public class MainActivity extends Activity {
         layout.setBackgroundColor(Color.BLACK);
         layout.setPadding(40, 40, 40, 40);
 
-        // Título del canal visible arriba
         TextView titulo = new TextView(this);
         titulo.setText("SANTI JUEGA Y APRENDE OFICIAL");
         titulo.setTextColor(Color.WHITE);
@@ -36,7 +31,6 @@ public class MainActivity extends Activity {
         titulo.setPadding(0, 0, 0, 40);
         layout.addView(titulo);
 
-        // Botón Short más popular
         Button btnShort = new Button(this);
         btnShort.setText("VER SHORT MÁS POPULAR");
         btnShort.setTextColor(Color.WHITE);
@@ -45,7 +39,6 @@ public class MainActivity extends Activity {
         btnShort.setOnClickListener(v -> abrirLink("https://youtube.com/shorts/j5_OG0iJcBA"));
         layout.addView(btnShort);
 
-        // Botón Todos tus Shorts
         Button btnShortsAll = new Button(this);
         btnShortsAll.setText("VER TODOS MIS SHORTS");
         btnShortsAll.setTextColor(Color.WHITE);
@@ -54,7 +47,6 @@ public class MainActivity extends Activity {
         btnShortsAll.setOnClickListener(v -> abrirLink("https://youtube.com/@santijuegayaprendeoficialyt/shorts"));
         layout.addView(btnShortsAll);
 
-        // Botón Video largo más popular
         Button btnPop = new Button(this);
         btnPop.setText("VIDEO MÁS POPULAR");
         btnPop.setTextColor(Color.WHITE);
@@ -63,29 +55,14 @@ public class MainActivity extends Activity {
         btnPop.setOnClickListener(v -> abrirLink("https://youtu.be/1kaorzgkY_A"));
         layout.addView(btnPop);
 
-        // Botón canal de YouTube
-        Button            btnYT.setText("IR A MI CANAL DE YOUTUBE");
+        Button btnYT = new Button(this);
+        btnYT.setText("IR A MI CANAL DE YOUTUBE");
         btnYT.setTextColor(Color.WHITE);
         btnYT.setBackgroundColor(Color.RED);
         btnYT.setPadding(0, 30, 0, 30);
         btnYT.setOnClickListener(v -> abrirLink("https://youtube.com/@SantiJuegayAprendeOficialYT"));
         layout.addView(btnYT);
 
-        // Botón Copiar URL del canal
-        Button btnCopy = new Button(this);
-        btnCopy.setText("COPIAR URL DEL CANAL");
-        btnCopy.setTextColor(Color.WHITE);
-        btnCopy.setBackgroundColor(Color.DKGRAY);
-        btnCopy.setPadding(0, 30, 0, 30);
-        btnCopy.setOnClickListener(v -> {
-            ClipboardManager clipboard = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
-            ClipData clip = ClipData.newPlainText("URL Canal", "https://youtube.com/@SantiJuegayAprendeOficialYT");
-            clipboard.setPrimaryClip(clip);
-            Toast.makeText(MainActivity.this, "URL copiada al portapapeles", Toast.LENGTH_SHORT).show();
-        });
-        layout.addView(btnCopy);
-
-        // Botón canal de Kick
         Button btnKick = new Button(this);
         btnKick.setText("IR A MI CANAL EN KICK");
         btnKick.setTextColor(Color.BLACK);
@@ -98,8 +75,10 @@ public class MainActivity extends Activity {
     }
 
     private void abrirLink(String url) {
-        Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setData(Uri.parse(url));
-        startActivity(intent);
+        Intent
+            Intent intent = new Intent(Intent.ACTION_VIEW);
+            intent.setData(Uri.parse(url));
+            startActivity(intent);
+        }
     }
 }
