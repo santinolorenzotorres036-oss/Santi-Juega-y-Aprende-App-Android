@@ -1,79 +1,21 @@
-import android.app.Activity;
-import android.content.Intent;
-import android.graphics.Color;
-import android.net.Uri;
+package com.example.santijuega;
+
 import android.os.Bundle;
-import android.view.Gravity;
-import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import androidx.appcompat.app.AppCompatActivity;
 
-public class MainActivity extends Activity {
-
+public class MainActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        
+        WebView webView = new WebView(this);
+        webView.getSettings().setJavaScriptEnabled(true);
+        webView.setWebViewClient(new WebViewClient());
+        setContentView(webView);
 
-        LinearLayout layout = new LinearLayout(this);
-        layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setGravity(Gravity.CENTER);
-        layout.setBackgroundColor(Color.BLACK);
-        layout.setPadding(40, 40, 40, 40);
-
-        TextView titulo = new TextView(this);
-        titulo.setText("SANTI JUEGA Y APRENDE OFICIAL");
-        titulo.setTextColor(Color.WHITE);
-        titulo.setTextSize(24);
-        titulo.setGravity(Gravity.CENTER);
-        titulo.setPadding(0, 0, 0, 40);
-        layout.addView(titulo);
-
-        Button btnShort = new Button(this);
-        btnShort.setText("VER SHORT MÁS POPULAR");
-        btnShort.setTextColor(Color.WHITE);
-        btnShort.setBackgroundColor(Color.RED);
-        btnShort.setPadding(0, 30, 0, 30);
-        btnShort.setOnClickListener(v -> abrirLink("https://youtube.com/shorts/j5_OG0iJcBA"));
-        layout.addView(btnShort);
-
-        Button btnShortsAll = new Button(this);
-        btnShortsAll.setText("VER TODOS MIS SHORTS");
-        btnShortsAll.setTextColor(Color.WHITE);
-        btnShortsAll.setBackgroundColor(Color.RED);
-        btnShortsAll.setPadding(0, 30, 0, 30);
-        btnShortsAll.setOnClickListener(v -> abrirLink("https://youtube.com/@santijuegayaprendeoficialyt/shorts"));
-        layout.addView(btnShortsAll);
-
-        Button btnPop = new Button(this);
-        btnPop.setText("VIDEO MÁS POPULAR");
-        btnPop.setTextColor(Color.WHITE);
-        btnPop.setBackgroundColor(Color.RED);
-        btnPop.setPadding(0, 30, 0, 30);
-        btnPop.setOnClickListener(v -> abrirLink("https://youtu.be/1kaorzgkY_A"));
-        layout.addView(btnPop);
-
-        Button btnYT = new Button(this);
-        btnYT.setText("IR A MI CANAL DE YOUTUBE");
-        btnYT.setTextColor(Color.WHITE);
-        btnYT.setBackgroundColor(Color.RED);
-        btnYT.setPadding(0, 30, 0, 30);
-        btnYT.setOnClickListener(v -> abrirLink("https://youtube.com/@SantiJuegayAprendeOficialYT"));
-        layout.addView(btnYT);
-
-        Button btnKick = new Button(this);
-        btnKick.setText("IR A MI CANAL EN KICK");
-        btnKick.setTextColor(Color.BLACK);
-        btnKick.setBackgroundColor(Color.parseColor("#00E701"));
-        btnKick.setPadding(0, 30, 0, 30);
-        btnKick.setOnClickListener(v -> abrirLink("https://kick.com/santi-juega-y-aprende"));
-        layout.addView(btnKick);
-
-        setContentView(layout);
-    }
-
-    private void abrirLink(String url) {
-        Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setData(Uri.parse(url));
-        startActivity(intent);
+        // Reemplaza con tu URL de GitHub Pages
+        webView.loadUrl("https://santinlorenzotorres036.github.io/Santi-Juega-y-Aprende-App-Android/");
     }
 }
