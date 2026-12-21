@@ -36,24 +36,26 @@ public class MainActivity extends Activity {
         btnShort.setTextColor(Color.WHITE);
         btnShort.setBackgroundColor(Color.RED);
         btnShort.setPadding(0, 30, 0, 30);
-
         btnShort.setOnClickListener(v -> abrirLink("https://youtube.com/shorts/j5_OG0iJcBA"));
+        layout.addView(btnShort);
 
-        // Botón Shorts
+        // Botón Todos tus Shorts
         Button btnShortsAll = new Button(this);
         btnShortsAll.setText("VER TODOS MIS SHORTS");
         btnShortsAll.setTextColor(Color.WHITE);
         btnShortsAll.setBackgroundColor(Color.RED);
         btnShortsAll.setPadding(0, 30, 0, 30);
-
         btnShortsAll.setOnClickListener(v -> abrirLink("https://youtube.com/@santijuegayaprendeoficialyt/shorts"));
+        layout.addView(btnShortsAll);
 
-        // Botón video largo más popular        Button btnPop = new Button(this);
+        // Botón Video largo más popular
+        Button btnPop = new Button(this);
         btnPop.setText("VIDEO MÁS POPULAR");
         btnPop.setTextColor(Color.WHITE);
         btnPop.setBackgroundColor(Color.RED);
         btnPop.setPadding(0, 30, 0, 30);
         btnPop.setOnClickListener(v -> abrirLink("https://youtu.be/1kaorzgkY_A"));
+        layout.addView(btnPop);
 
         // Botón canal de YouTube
         Button btnYT = new Button(this);
@@ -61,4 +63,24 @@ public class MainActivity extends Activity {
         btnYT.setTextColor(Color.WHITE);
         btnYT.setBackgroundColor(Color.RED);
         btnYT.setPadding(0, 30, 0, 30);
-        btnYT.setOnClickListener(v Clubs,5, 40,
+        btnYT.setOnClickListener(v -> abrirLink("https://youtube.com/@santijuegayaprendeoficialyt?si=ftiH3wJkYW8LUZiI"));
+        layout.addView(btnYT);
+
+        // Botón canal de Kick
+        Button btnKick = new Button(this);
+        btnKick.setText("IR A MI CANAL EN KICK");
+        btnKick.setTextColor(Color.BLACK);
+        btnKick.setBackgroundColor(Color.parseColor("#00E701"));
+        btnKick.setPadding(0, 30, 0, 30);
+        btnKick.setOnClickListener(v -> abrirLink("https://kick.com/santi-juega-y-aprende"));
+        layout.addView(btnKick);
+
+        setContentView(layout);
+    }
+
+    private void abrirLink(String url) {
+        Intent intent = new Intent(Intent.ACTION_VIEW);
+        intent.setData(Uri.parse(url));
+        startActivity(intent);
+    }
+}
