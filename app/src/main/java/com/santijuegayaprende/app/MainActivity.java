@@ -36,9 +36,29 @@ public class MainActivity extends Activity {
         btnShort.setTextColor(Color.WHITE);
         btnShort.setBackgroundColor(Color.RED);
         btnShort.setPadding(0, 30, 0, 30);
-        btnShort.setOnClickListener(v -> abrirlink("https://youtube.com/shorts/j5_OG0iJcBA"));
+
+        btnShort.setOnClickListener(v -> abrirLink("https://youtube.com/shorts/j5_OG0iJcBA"));
 
         // Botón Shorts
         Button btnShortsAll = new Button(this);
         btnShortsAll.setText("VER TODOS MIS SHORTS");
-        btnShortsAll.setTextColor(Color.WHITE);—
+        btnShortsAll.setTextColor(Color.WHITE);
+        btnShortsAll.setBackgroundColor(Color.RED);
+        btnShortsAll.setPadding(0, 30, 0, 30);
+
+        btnShortsAll.setOnClickListener(v -> abrirLink("https://youtube.com/@santijuegayaprendeoficialyt/shorts"));
+
+        // Botón video largo más popular        Button btnPop = new Button(this);
+        btnPop.setText("VIDEO MÁS POPULAR");
+        btnPop.setTextColor(Color.WHITE);
+        btnPop.setBackgroundColor(Color.RED);
+        btnPop.setPadding(0, 30, 0, 30);
+        btnPop.setOnClickListener(v -> abrirLink("https://youtu.be/1kaorzgkY_A"));
+
+        // Botón canal de YouTube
+        Button btnYT = new Button(this);
+        btnYT.setText("IR A MI CANAL DE YOUTUBE");
+        btnYT.setTextColor(Color.WHITE);
+        btnYT.setBackgroundColor(Color.RED);
+        btnYT.setPadding(0, 30, 0, 30);
+        btnYT.setOnClickListener(v Clubs,5, 40,
